@@ -1,13 +1,10 @@
-library(dplyr)
-library(tidyr)
+source("data-raw/helpers.R")
 library(purrr)
-library(stringr)
-library(tibble)
 
 set.seed(5005)
-children <- tibble(child = str_c("C", str_pad(1:60, 2, pad = "0")),
+children <- tibble(child = id_codes("C", 1:60),
                    c0 = rnorm(60, 0, 0.6))
-words <- tibble(word = str_c("w", str_pad(1:40, 2, pad = "0")),
+words <- tibble(word = id_codes("w", 1:40),
                 category = rep(c("noun", "verb", "other"), c(22, 10, 8)),
                 log_freq = round(rnorm(40, 2, 0.7), 2),
                 w0 = rnorm(40, 0, 0.4))
@@ -26,7 +23,7 @@ first_words <- crossing(children, words) |>
   select(child, word, category, log_freq, age, produced)
 
 first_words <- first_words |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          category = factor(category, levels = c("noun", "verb", "other")),
          across(c(age), as.integer))
 

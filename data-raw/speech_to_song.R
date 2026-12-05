@@ -1,15 +1,12 @@
 # Rathcke & Smit (2025), Scientific Reports 15, 33315;
 # Falk, Rathcke & Dalla Bella (2014), Journal of Experimental Psychology: Human Perception and Performance 40(4), 1491-1506;
 # Rathcke, Falk & Dalla Bella (2024), Music & Science 7.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(5101)
 probit_cut <- function(latent, cuts) as.integer(findInterval(latent, cuts) + 1L)
 
-listeners <- tibble(listener = str_c("L", str_pad(1:86, 2, pad = "0")),
+listeners <- tibble(listener = id_codes("L", 1:86),
                     z1 = rnorm(86), z2 = rnorm(86)) |>
   mutate(bat = round(z1, 2),
          mpt = round(0.5 * z1 + sqrt(1 - 0.5^2) * z2, 2),
@@ -44,7 +41,7 @@ speech_to_song <- design |>
          rating_after)
 
 speech_to_song <- speech_to_song |>
-  mutate(listener = factor(listener, levels = sort(unique(listener), method = "radix")),
+  mutate(listener = radix_factor(listener),
          sentence = factor(sentence, levels = str_c("S", 1:9)),
          manipulation = factor(manipulation, levels = manipulations),
          across(c(rating_before, transformed, cycle, rating_after), as.integer)) |>

@@ -1,14 +1,11 @@
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(2035)
-participants <- tibble(participant = str_c("P", str_pad(1:30, 2, pad = "0")),
+participants <- tibble(participant = id_codes("P", 1:30),
                        age_group = rep(c("younger", "older"), 15),
                        group = if_else(age_group == "older", 0.5, -0.5),
                        p0 = rnorm(30, 0, 0.08), p1 = rnorm(30, 0, 0.015))
-pictures <- tibble(picture = str_c("pic", str_pad(1:40, 2, pad = "0")),
+pictures <- tibble(picture = id_codes("pic", 1:40),
                    freq_c = round(runif(40, 1, 6) - 3.5, 2), w0 = rnorm(40, 0, 0.04))
 naming_pilot <- crossing(participants, pictures) |>
   mutate(latency = round(exp(6.75 + p0 + w0 + 0.15 * group +
@@ -16,7 +13,7 @@ naming_pilot <- crossing(participants, pictures) |>
   select(participant, age_group, group, picture, freq_c, latency)
 
 naming_pilot <- naming_pilot |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          age_group = factor(age_group, levels = c("younger", "older")))
 
 usethis::use_data(naming_pilot, overwrite = TRUE)

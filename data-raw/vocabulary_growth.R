@@ -2,13 +2,10 @@
 # MacArthur-Bates CDI Words & Sentences (Fenson et al. 2007);
 # Ganger & Brent (2004), Developmental Psychology 40(4), 621-632;
 # about 300 words at 24 months: Frank et al. (2017), Journal of Child Language 44(3), 677-694.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(3007)
-children <- tibble(child = str_c("C", str_pad(1:80, 2, pad = "0")),
+children <- tibble(child = id_codes("C", 1:80),
                    input = round(exp(rnorm(80, log(1200), 0.4))),
                    c_mid = rnorm(80, 0, 2.6))
 
@@ -20,7 +17,7 @@ vocabulary_growth <- crossing(children, age = seq(16, 30, by = 2)) |>
   select(child, input, age, vocabulary)
 
 vocabulary_growth <- vocabulary_growth |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          across(c(input, age, vocabulary), as.integer))
 
 usethis::use_data(vocabulary_growth, overwrite = TRUE)

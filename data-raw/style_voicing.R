@@ -1,6 +1,4 @@
-library(dplyr)
-library(tidyr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(11)
 cells <- tribble(
@@ -16,7 +14,7 @@ style_voicing <- cells |>
   select(-mu)
 
 style_voicing <- style_voicing |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          style = factor(style, levels = c("casual", "clear")),
          voicing = factor(voicing, levels = c("voiceless", "voiced")))
 

@@ -1,11 +1,8 @@
 # Best, Greenwood, Grassly, Herbert, Hickin & Howard (2013), Cortex 49(9), 2345-2357.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(5111)
-participants <- tibble(participant = str_c("P", str_pad(1:16, 2, pad = "0")),
+participants <- tibble(participant = id_codes("P", 1:16),
                        profile = rep(c("phonological", "other"), c(5, 11)),
                        p0 = rnorm(16, -0.45, 0.9),
                        gain = rnorm(16, 1, 0.35),
@@ -26,9 +23,9 @@ aphasia_naming <- items |>
   select(participant, profile, item, set, session, correct)
 
 aphasia_naming <- aphasia_naming |>
-  mutate(participant = factor(participant, levels = sort(unique(participant), method = "radix")),
+  mutate(participant = radix_factor(participant),
          profile = factor(profile, levels = c("other", "phonological")),
-         item = factor(item, levels = sort(unique(item), method = "radix")),
+         item = radix_factor(item),
          set = factor(set, levels = c("untreated", "treated")),
          session = factor(session, levels = c("baseline 1", "baseline 2", "post-therapy")),
          correct = as.integer(correct)) |>

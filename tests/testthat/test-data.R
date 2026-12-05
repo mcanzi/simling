@@ -1,7 +1,8 @@
 datasets <- utils::data(package = "simling")$results[, "Item"]
+data_sets <- lapply(stats::setNames(datasets, datasets), get, envir = asNamespace("simling"))
 
-test_that("there are 56 data sets and each has a help page", {
-  expect_length(datasets, 56)
+test_that("there are 57 data sets and each has a help page", {
+  expect_length(datasets, 57)
   aliases <- system.file("help", "aliases.rds", package = "simling")
   skip_if(aliases == "", "help index only exists in an installed package")
   topics <- names(readRDS(aliases))
@@ -9,8 +10,7 @@ test_that("there are 56 data sets and each has a help page", {
 })
 
 test_that("every data set is a non-empty tibble", {
-  for (d in datasets) {
-    x <- get(d, envir = asNamespace("simling"))
+  for (x in data_sets) {
     expect_s3_class(x, "tbl_df")
     expect_gt(nrow(x), 0)
   }
@@ -18,21 +18,20 @@ test_that("every data set is a non-empty tibble", {
 
 test_that("categorical columns are factors, except in messy_export", {
   for (d in setdiff(datasets, "messy_export")) {
-    x <- get(d, envir = asNamespace("simling"))
+    x <- data_sets[[d]]
     expect_false(any(vapply(x, is.character, logical(1))), label = d)
   }
 })
 
 test_that("column names are snake_case, except in messy_export", {
   for (d in setdiff(datasets, "messy_export")) {
-    x <- get(d, envir = asNamespace("simling"))
+    x <- data_sets[[d]]
     expect_true(all(grepl("^[a-z][a-z0-9_]*$", names(x))), label = d)
   }
 })
 
 test_that("factors have no unused levels", {
-  for (d in datasets) {
-    x <- get(d, envir = asNamespace("simling"))
+  for (x in data_sets) {
     for (col in names(x)[vapply(x, is.factor, logical(1))]) {
       expect_setequal(levels(droplevels(x[[col]])), levels(x[[col]]))
     }
@@ -46,7 +45,7 @@ test_that("simling_datasets() lists every data set with its true size", {
   expect_false(anyDuplicated(sets$name) > 0)
   expect_s3_class(sets$branch, "factor")
   for (i in seq_len(nrow(sets))) {
-    x <- get(sets$name[i], envir = asNamespace("simling"))
+    x <- data_sets[[sets$name[i]]]
     expect_identical(sets$rows[i], nrow(x), label = sets$name[i])
     expect_identical(sets$columns[i], ncol(x), label = sets$name[i])
   }

@@ -1,5 +1,4 @@
-library(dplyr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(9)
 speech_styles <- tibble(
@@ -8,7 +7,7 @@ speech_styles <- tibble(
 )
 
 speech_styles <- speech_styles |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          style = factor(style, levels = c("casual", "clear", "loud")))
 
 usethis::use_data(speech_styles, overwrite = TRUE)

@@ -1,8 +1,5 @@
 # Biber, Conrad & Leech (2002), Longman Student Grammar of Spoken and Written English.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(3005)
 registers <- tibble(register = c("conversation", "fiction", "news", "academic"),
@@ -10,13 +7,13 @@ registers <- tibble(register = c("conversation", "fiction", "news", "academic"),
 
 passives <- registers |>
   uncount(100) |>
-  mutate(text = str_c("T", str_pad(row_number(), 3, pad = "0")),
+  mutate(text = id_codes("T", row_number(), 3),
          words = round(exp(rnorm(n(), log(2000), 0.5))),
          passives = rnbinom(n(), mu = rate * words / 1000, size = 4)) |>
   select(text, register, words, passives)
 
 passives <- passives |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          register = factor(register, levels = c("conversation", "fiction", "news", "academic")),
          across(c(words, passives), as.integer))
 

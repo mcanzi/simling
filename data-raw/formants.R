@@ -1,7 +1,5 @@
 # Fant (1966), STL-QPSR 7(4), 22-30.
-library(dplyr)
-library(tidyr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(8)
 vowel_means <- tribble(
@@ -17,7 +15,7 @@ formants <- crossing(speaker = c("A", "B"), vowel_means, token = 1:20) |>
   select(speaker, vowel, token, f1, f2)
 
 formants <- formants |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          vowel = factor(vowel, levels = c("i", "a", "u")),
          across(c(token), as.integer))
 

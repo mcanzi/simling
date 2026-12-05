@@ -3,10 +3,7 @@
 # Rathcke & Smith (2015), Journal of the Acoustical Society of America 137(5), 2834-2845;
 # Ramus, Nespor & Mehler (1999), Cognition 73(3), 265-292;
 # White & Mattys (2007), Journal of Phonetics 35(4), 501-522.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(5004)
 languages <- tribble(
@@ -53,7 +50,7 @@ rhythm_metrics <- speakers |>
 
 rhythm_metrics <- rhythm_metrics |>
   mutate(language = factor(language, levels = languages$language),
-         speaker = factor(speaker, levels = sort(unique(speaker), method = "radix")),
+         speaker = radix_factor(speaker),
          material = factor(material, levels = materials$material),
          item = as.integer(item))
 

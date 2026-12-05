@@ -1,9 +1,6 @@
 # Wug test: Berko (1958), Word 14(2-3), 150-177.
-library(dplyr)
-library(tidyr)
+source("data-raw/helpers.R")
 library(purrr)
-library(stringr)
-library(tibble)
 
 set.seed(4006)
 endings <- c("-e", "-(e)n", "-er", "-s", "zero")
@@ -41,13 +38,13 @@ items <- probs |>
   mutate(gender_order = factor(gender, c("masculine", "feminine", "neuter"))) |>
   mutate(final_rank = row_number(gender_order), .by = final) |>
   left_join(nonce_words, by = c("final", "final_rank")) |>
-  mutate(item = str_c("i", str_pad(row_number(), 2, pad = "0")),
+  mutate(item = id_codes("i", row_number()),
          article = case_when(gender == "masculine" ~ "der",
                              gender == "feminine" ~ "die",
                              gender == "neuter" ~ "das")) |>
   select(-final_rank, -gender_order)
 
-participants <- tibble(participant = str_c("P", str_pad(1:60, 2, pad = "0")),
+participants <- tibble(participant = id_codes("P", 1:60),
                        p_s = rnorm(60, 0, 0.6))
 
 german_plurals <- crossing(participants, items) |>
@@ -55,12 +52,10 @@ german_plurals <- crossing(participants, items) |>
          plural = map_chr(logp, \(l) sample(endings, 1, prob = exp(l)))) |>
   select(participant, item, nonce, article, gender, final, plural)
 
-german_plurals <- german_plurals |>
-  mutate(across(where(is.character), enc2utf8),
-         across(where(is.factor), \(f) factor(f, levels = levels(f), labels = enc2utf8(levels(f)))))
+german_plurals <- utf8_columns(german_plurals)
 
 german_plurals <- german_plurals |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          article = factor(article, levels = c("der", "die", "das")),
          gender = factor(gender, levels = c("masculine", "feminine", "neuter")),
          final = factor(final, levels = c("schwa", "-el/-er", "consonant", "full vowel")),

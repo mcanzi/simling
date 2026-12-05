@@ -1,7 +1,4 @@
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(5010)
 participants <- tibble(n = 1:24,
@@ -23,9 +20,9 @@ practice <- crossing(participants, item = 1:4) |>
 raw <- bind_rows(practice, clean) |>
   arrange(n, block != "practice", item) |>
   mutate(id_style = (n %% 4) + 1,
-         `Subject ID` = case_when(id_style == 1 ~ str_c("P", str_pad(n, 2, pad = "0")),
+         `Subject ID` = case_when(id_style == 1 ~ id_codes("P", n),
                                   id_style == 2 ~ str_c("p", n),
-                                  id_style == 3 ~ str_c("P ", str_pad(n, 2, pad = "0")),
+                                  id_style == 3 ~ id_codes("P ", n),
                                   TRUE ~ str_pad(n, 2, pad = "0")),
          `Cond.` = case_when(lab == "A" & frequency == "high" ~
                                sample(c("high", "High"), n(), TRUE),

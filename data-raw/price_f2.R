@@ -1,10 +1,7 @@
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(2029)
-speakers <- tibble(speaker = str_c("S", str_pad(1:20, 2, pad = "0")),
+speakers <- tibble(speaker = id_codes("S", 1:20),
                    l1 = rep(c("English", "Italian"), each = 10),
                    s0 = rnorm(20, 0, 60),
                    s_mid = rnorm(20, 0, 5))
@@ -25,6 +22,6 @@ price_f2 <- crossing(tokens, time = seq(0, 100, by = 10)) |>
   select(speaker, l1, traj, duration, time, f2)
 
 price_f2 <- price_f2 |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))))
+  mutate(across(where(is.character), radix_factor))
 
 usethis::use_data(price_f2, overwrite = TRUE)

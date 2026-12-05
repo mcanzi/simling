@@ -3,21 +3,8 @@ url: https://mcanzi.de/simling/
 template:
   bootstrap: 5
   theme: a11y-dark
-  bslib:
-    bg: "#1e2830"
-    fg: "#dfe6ea"
-    primary: "#a9cbe0"
-    secondary: "#98a8b3"
-    link-color: "#f6b8a4"
-    link-hover-color: "#a9cbe0"
-    code-color: "#f2917a"
-    border-color: "#34444f"
-    navbar-bg: "#1e2830"
-    base_font: "Atkinson Hyperlegible"
-    heading_font: "Bricolage Grotesque"
-    code_font: "JetBrains Mono"
   includes:
-    in_header: <link rel="stylesheet" href="https://mcanzi.de/fonts/fonts.css">
+    in_header: <link rel="stylesheet" href="https://mcanzi.de/css/pkgdown.css">
 
 navbar:
   structure:
@@ -47,6 +34,7 @@ reference:
 - title: Phonology
   contents:
   - hungarian_harmony
+  - fuzzy_contrasts
 - title: Prosody
   contents:
   - tobi_agreement

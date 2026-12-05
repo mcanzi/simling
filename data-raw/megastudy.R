@@ -1,12 +1,10 @@
 # Balota et al. (2007), Behavior Research Methods 39(3), 445-459;
 # New, Ferrand, Pallier & Brysbaert (2006), Psychonomic Bulletin & Review 13(1), 45-52.
-library(dplyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(3013)
 n <- 6000
-megastudy <- tibble(word = str_c("w", str_pad(1:n, 4, pad = "0")),
+megastudy <- tibble(word = id_codes("w", 1:n, 4),
                     log_freq = round(rnorm(n, 2.5, 1), 2)) |>
   mutate(length = pmin(pmax(round(10 - 0.8 * log_freq + rnorm(n, 0, 1.8)), 2), 16),
          syllables = pmax(1, round(length / 3.1 + rnorm(n, 0, 0.5))),
@@ -21,7 +19,7 @@ megastudy <- tibble(word = str_c("w", str_pad(1:n, 4, pad = "0")),
                                    rnorm(n, 0, 0.5)), 3))
 
 megastudy <- megastudy |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          across(c(length, syllables, neighbours), as.integer))
 
 usethis::use_data(megastudy, overwrite = TRUE)

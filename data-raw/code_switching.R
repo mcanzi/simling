@@ -1,9 +1,6 @@
 # Backus (1996), Toegepaste Taalwetenschap in Artikelen 54, 25-37;
 # Poplack (1980), Linguistics 18(7-8), 581-618.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(5007)
 generations <- tibble(generation = c("first", "second", "third"),
@@ -11,7 +8,7 @@ generations <- tibble(generation = c("first", "second", "third"),
                       p_intra = c(0.25, 0.6, 0.4))
 topics <- tibble(topic = c("family", "work", "leisure", "migration"),
                  topic_rate = c(1.3, 0.8, 1, 1.1))
-speakers <- tibble(speaker = str_c("S", str_pad(1:90, 2, pad = "0")),
+speakers <- tibble(speaker = id_codes("S", 1:90),
                    generation = rep(c("first", "second", "third"), each = 30),
                    s0 = rnorm(90, 0, 0.35))
 
@@ -29,7 +26,7 @@ code_switching <- speakers |>
          utterances, switches, intrasentential)
 
 code_switching <- code_switching |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          generation = factor(generation, levels = c("first", "second", "third")),
          topic = factor(topic, levels = c("family", "work", "leisure", "migration")),
          interlocutor = factor(interlocutor, levels = c("monolingual", "bilingual")),

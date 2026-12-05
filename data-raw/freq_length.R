@@ -1,5 +1,4 @@
-library(dplyr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(12)
 freq_length <- tibble(log_freq = round(runif(400, 1, 6), 2),

@@ -1,9 +1,6 @@
 # Design: Bock & Miller (1991), Cognitive Psychology 23(1), 45-93;
 # Wagers, Lau & Phillips (2009), Journal of Memory and Language 61(2), 206-237.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(3002)
 n_part <- 40
@@ -12,12 +9,12 @@ conds <- expand_grid(grammaticality = c("grammatical", "ungrammatical"),
                      attractor = c("singular", "plural")) |>
   mutate(cond = row_number())
 
-participants <- tibble(participant = str_c("P", str_pad(1:n_part, 2, pad = "0")),
+participants <- tibble(participant = id_codes("P", 1:n_part),
                        list = rep(1:4, length.out = n_part),
                        p0 = rnorm(n_part, 0, 0.15),
                        p_reg = rnorm(n_part, 0, 0.5),
                        p_skip = rnorm(n_part, 0, 0.5))
-items <- tibble(item = str_c("i", str_pad(1:n_item, 2, pad = "0")),
+items <- tibble(item = id_codes("i", 1:n_item),
                 i0 = rnorm(n_item, 0, 0.08))
 
 agreement_attraction <- crossing(participants, items) |>
@@ -42,7 +39,7 @@ agreement_attraction <- crossing(participants, items) |>
          first_fixation, gaze_duration, regression, total_time)
 
 agreement_attraction <- agreement_attraction |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          grammaticality = factor(grammaticality, levels = c("grammatical", "ungrammatical")),
          attractor = factor(attractor, levels = c("singular", "plural")))
 

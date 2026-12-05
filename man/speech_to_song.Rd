@@ -54,9 +54,13 @@ listener effect (SD 0.6). For \code{rating_after} it is \code{0.2 + 1.2 * pitch 
 and sentence effects. The two aptitude scores correlate at about 0.5.
 The design and the effects of the manipulations and of aptitude follow
 Rathcke and Smit (2025); in their data the manipulated stimuli
-transformed about half of the time. Flattening pitch within syllables
-follows Falk, Rathcke and Dalla Bella (2014). The other intercepts, the effect of
-\code{transformed} on the final rating and all data are simulated.
+transformed about half of the time. The ratings from 1 (clearly speech)
+to 8 (clearly song) after one hearing and after eight repetitions, and
+the repetition at which listeners report the illusion, follow the
+procedure of Rathcke, Falk and Dalla Bella (2024). Flattening pitch
+within syllables follows Falk, Rathcke and Dalla Bella (2014). The other
+intercepts, the effect of \code{transformed} on the final rating and all data
+are simulated.
 }
 \examples{
 round(tapply(speech_to_song$transformed, speech_to_song$manipulation, mean), 2)

@@ -1,10 +1,7 @@
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(2031)
-participants <- tibble(participant = str_c("P", str_pad(1:24, 2, pad = "0")),
+participants <- tibble(participant = id_codes("P", 1:24),
                        p_amp = rnorm(24, 0, 40), p_lat = rnorm(24, 0, 150),
                        p_noise = rnorm(24, 0, 30))
 trials <- crossing(participants, condition = c("quiet", "noise"), trial = 1:12) |>
@@ -22,7 +19,7 @@ pupil_noise <- crossing(trials, time = seq(0, 3000, by = 100)) |>
   select(participant, condition, trial, trial_id, time, pupil)
 
 pupil_noise <- pupil_noise |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          condition = factor(condition, levels = c("quiet", "noise")))
 
 usethis::use_data(pupil_noise, overwrite = TRUE)

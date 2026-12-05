@@ -1,9 +1,6 @@
 # Hayes & Londe (2006), Phonology 23(1), 59-104, Table III;
 # Hayes, Zuraw, Siptár & Londe (2009), Language 85(4), 822-863.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(5004)
 stem_types <- tribble(
@@ -19,10 +16,10 @@ stem_types <- tribble(
 
 items <- stem_types |>
   uncount(12) |>
-  mutate(item = str_c("i", str_pad(row_number(), 2, pad = "0")),
+  mutate(item = id_codes("i", row_number()),
          i0 = rnorm(n(), 0, 0.4))
 
-participants <- tibble(participant = str_c("P", str_pad(1:50, 2, pad = "0")),
+participants <- tibble(participant = id_codes("P", 1:50),
                        p0 = rnorm(50, 0, 0.5))
 
 hungarian_harmony <- crossing(participants, items) |>
@@ -31,7 +28,7 @@ hungarian_harmony <- crossing(participants, items) |>
   select(participant, item, stem_type, n_neutral, last_vowel, suffix)
 
 hungarian_harmony <- hungarian_harmony |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          stem_type = factor(stem_type, levels = stem_types$stem_type),
          last_vowel = factor(last_vowel, levels = c("back", "front rounded", "high", "mid", "low")),
          suffix = factor(suffix, levels = c("back", "front")))

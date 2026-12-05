@@ -1,8 +1,5 @@
 # Kirby, Cornish & Smith (2008), Proceedings of the National Academy of Sciences 105(31), 10681-10686.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(5105)
 chains <- tibble(condition = rep(c("no filter", "filter"), each = 4),
@@ -24,7 +21,7 @@ iterated_learning <- chains |>
 
 iterated_learning <- iterated_learning |>
   mutate(condition = factor(condition, levels = c("no filter", "filter")),
-         chain = factor(chain, levels = sort(unique(chain), method = "radix")),
+         chain = radix_factor(chain),
          generation = as.integer(generation), words = as.integer(words))
 
 usethis::use_data(iterated_learning, overwrite = TRUE)

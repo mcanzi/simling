@@ -1,10 +1,7 @@
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(2033)
-speakers <- tibble(speaker = str_c("S", str_pad(1:30, 2, pad = "0")),
+speakers <- tibble(speaker = id_codes("S", 1:30),
                    l1 = rep(c("English", "Italian"), each = 15),
                    gender = rep(c("female", "male"), 15)) |>
   mutate(f0_s = if_else(gender == "female", 210, 120) + rnorm(30, 0, 15),
@@ -20,6 +17,6 @@ accent <- crossing(speakers, token = 1:40) |>
   select(speaker, l1, gender, vot, vowel_ratio, rate, f0, h1h2, intensity)
 
 accent <- accent |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))))
+  mutate(across(where(is.character), radix_factor))
 
 usethis::use_data(accent, overwrite = TRUE)

@@ -1,9 +1,6 @@
 # Stivers et al. (2009), PNAS 106(26), 10587-10592;
 # Levinson & Torreira (2015), Frontiers in Psychology 6, 731.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(4007)
 languages <- tibble(language = c("Japanese", "Tzeltal", "Y\u00e9l\u00ee Dnye", "Dutch", "Korean",
@@ -28,12 +25,10 @@ turn_taking <- conversations |>
                           rnorm(n(), 0, 200) + rexp(n(), 1 / 150))) |>
   select(language, conversation, response, answer, gaze, offset)
 
-turn_taking <- turn_taking |>
-  mutate(across(where(is.character), enc2utf8),
-         across(where(is.factor), \(f) factor(f, levels = levels(f), labels = enc2utf8(levels(f)))))
+turn_taking <- utf8_columns(turn_taking)
 
 turn_taking <- turn_taking |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          response = factor(response, levels = c("confirmation", "disconfirmation")),
          answer = factor(answer, levels = c("answer", "non-answer")),
          gaze = factor(gaze, levels = c("no", "yes")))

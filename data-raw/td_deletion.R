@@ -1,10 +1,7 @@
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(2032)
-speakers <- tibble(speaker = str_c("S", str_pad(1:40, 2, pad = "0")),
+speakers <- tibble(speaker = id_codes("S", 1:40),
                    age = round(runif(40, 18, 80)),
                    gender = sample(rep(c("female", "male"), 20)), s0 = rnorm(40, 0, 0.5)) |>
   mutate(education = if_else(age + rnorm(40, 0, 10) > 50, "school", "university"))
@@ -21,7 +18,7 @@ td_deletion <- crossing(speakers, token = 1:50) |>
          noise_cont, noise_bin)
 
 td_deletion <- td_deletion |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          following = factor(following, levels = c("vowel", "pause", "consonant")),
          morph = factor(morph, levels = c("monomorpheme", "past")),
          deleted = factor(deleted, levels = c("retained", "deleted")),

@@ -2,13 +2,10 @@
 # Sehyr & Emmorey (2019), Language and Cognition 11(2), 208-234;
 # Fuks (2023), Sign Language Studies 24(1), 46-92;
 # Thompson, Vinson, Woll & Vigliocco (2012), Psychological Science 23(12), 1443-1448.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(5008)
-signs <- tibble(sign = str_c("sign", str_pad(1:300, 3, pad = "0")),
+signs <- tibble(sign = id_codes("sign", 1:300, 3),
                 category = sample(c("noun", "verb"), 300, TRUE, prob = c(0.6, 0.4)),
                 handedness = sample(c("one-handed", "two-handed"), 300, TRUE),
                 iconicity = rnorm(300, 0, 1.2)) |>
@@ -17,7 +14,7 @@ signs <- tibble(sign = str_c("sign", str_pad(1:300, 3, pad = "0")),
 group_dev <- crossing(sign = signs$sign, group = c("deaf signer", "hearing non-signer")) |>
   mutate(g0 = rnorm(n(), 0, 0.6))
 
-raters <- tibble(rater = str_c("R", str_pad(1:60, 2, pad = "0")),
+raters <- tibble(rater = id_codes("R", 1:60),
                  group = rep(c("deaf signer", "hearing non-signer"), each = 30),
                  r0 = rnorm(60, 0, 0.5))
 
@@ -30,7 +27,7 @@ dgs_iconicity <- crossing(raters, signs) |>
   select(rater, group, sign, category, handedness, aoa, rating)
 
 dgs_iconicity <- dgs_iconicity |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          group = factor(group, levels = c("hearing non-signer", "deaf signer")),
          category = factor(category, levels = c("noun", "verb")))
 

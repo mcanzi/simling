@@ -1,9 +1,6 @@
 # Lisker & Abramson (1970), Proceedings of the 6th International Congress of Phonetic Sciences, 563-567;
 # Abramson & Lisker (1973), Journal of Phonetics 1(1), 1-8.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(5102)
 boundaries <- tribble(~language, ~place, ~boundary,
@@ -23,7 +20,7 @@ vot_identification <- listeners |>
   select(listener, language, place, vot, trials, voiceless)
 
 vot_identification <- vot_identification |>
-  mutate(listener = factor(listener, levels = sort(unique(listener), method = "radix")),
+  mutate(listener = radix_factor(listener),
          language = factor(language, levels = c("English", "Spanish")),
          place = factor(place, levels = c("labial", "apical", "velar")),
          vot = as.integer(vot), voiceless = as.integer(voiceless)) |>

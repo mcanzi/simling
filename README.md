@@ -1,10 +1,10 @@
-# simling <img src="man/figures/logo.png" align="right" height="139" alt="simling logo" />
+# simling <img src="man/figures/logo.png" align="right" height="139" alt="simling logo, an orange cut in half in front of citrus leaves" />
 
 [![R-CMD-check](https://github.com/mcanzi/simling/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/mcanzi/simling/actions/workflows/R-CMD-check.yaml)
 
 Simulated linguistic data for teaching and learning statistics in R.
 
-simling has 56 data sets. 54 come from 20 branches of linguistics, from acoustic phonetics to language evolution; the other two are a meta-analysis and a messy export for data cleaning. Responses include reaction times, acoustic measurements, ratings, counts, binary and multi-category outcomes, time series and EEG.
+simling has 57 data sets covering 20 branches of linguistics, from phonetics and psycholinguistics to sign language, forensic speech science and typology. They take you from t-tests and chi-squared tests through mixed, ordinal and multinomial regression to GAMMs, survival analysis, signal detection theory, random forests and meta-analysis. The languages include German, Italian, Korean, Mandarin and German Sign Language, and the data sets range from 18 to over 23,000 rows. Responses include reaction times, formant trajectories, ratings, counts, eye-tracking samples and EEG. One data set is a messy export for practising data cleaning.
 
 Use them in class or to learn on your own. If you are planning a study, you can see what its data will look like and try out the analysis first.
 
@@ -95,6 +95,7 @@ Every categorical column is a factor. Its first level is the reference level: th
 |  | `mandarin_tones` | Mandarin | 4,224 | trajectories | Contour shape, speaker normalisation |
 |  | `vot_identification` | English, Spanish | 1,224 | binomial counts | Psychometric curves, category boundaries |
 | Phonology | `hungarian_harmony` | Hungarian | 4,200 | binary | Mixed logistic regression, wug tests |
+|  | `fuzzy_contrasts` | English | 21,120 | trajectories | GAMMs, morphology-phonetics interface |
 | Prosody | `tobi_agreement` | German | 456 | labels from two coders | Inter-rater agreement, kappa |
 |  | `rhythm_metrics` | 6 languages | 1,200 | continuous | Variance partitioning, speech rate |
 |  | `speech_to_song` | English | 516 | binary, ordinal | Mixed logistic and ordinal models |

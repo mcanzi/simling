@@ -1,18 +1,15 @@
 # Design and example sentence: Altmann & Kamide (1999), Cognition 73(3), 247-264.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(3004)
 n_part <- 32
 n_item <- 24
 
-participants <- tibble(participant = str_c("P", str_pad(1:n_part, 2, pad = "0")),
+participants <- tibble(participant = id_codes("P", 1:n_part),
                        list = rep(1:2, length.out = n_part),
                        p_mid = rnorm(n_part, 0, 80),
                        p_top = rnorm(n_part, 0, 0.3))
-items <- tibble(item = str_c("i", str_pad(1:n_item, 2, pad = "0")),
+items <- tibble(item = id_codes("i", 1:n_item),
                 i_mid = rnorm(n_item, 0, 40))
 
 trials <- crossing(participants, items) |>
@@ -36,7 +33,7 @@ visual_world <- crossing(trials, time = seq(0, 1450, by = 50)) |>
          distractor_1, distractor_2, samples)
 
 visual_world <- visual_world |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          condition = factor(condition, levels = c("non-restrictive", "restrictive")))
 
 usethis::use_data(visual_world, overwrite = TRUE)

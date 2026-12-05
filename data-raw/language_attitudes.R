@@ -1,7 +1,5 @@
-library(dplyr)
+source("data-raw/helpers.R")
 library(purrr)
-library(stringr)
-library(tibble)
 
 set.seed(4008)
 n <- 320
@@ -27,7 +25,7 @@ r <- matrix(c(1, 0.2, 0.3,
 z <- (matrix(rnorm(n * 3), n, 3) %*% chol(r)) |>
   as_tibble(.name_repair = \(x) c("status", "solidarity", "vitality"))
 
-respondents <- tibble(respondent = str_c("R", str_pad(1:n, 3, pad = "0")),
+respondents <- tibble(respondent = id_codes("R", 1:n, 3),
                       age = round(runif(n, 18, 75)),
                       dialect_speaker = sample(c("yes", "no"), n, TRUE, prob = c(0.4, 0.6))) |>
   bind_cols(z) |>
@@ -48,7 +46,7 @@ language_attitudes <- respondents |>
   bind_cols(answers)
 
 language_attitudes <- language_attitudes |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          dialect_speaker = factor(dialect_speaker, levels = c("no", "yes")),
          across(c(age), as.integer))
 

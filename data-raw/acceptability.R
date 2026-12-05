@@ -1,8 +1,5 @@
 # Design: Sprouse, Wagers & Phillips (2012), Language 88(1), 82-123.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(3001)
 n_part <- 48
@@ -10,11 +7,11 @@ n_item <- 32
 conds <- expand_grid(length = c("short", "long"), structure = c("non-island", "island")) |>
   mutate(cond = row_number())
 
-participants <- tibble(participant = str_c("P", str_pad(1:n_part, 2, pad = "0")),
+participants <- tibble(participant = id_codes("P", 1:n_part),
                        list = rep(1:4, length.out = n_part),
                        p0 = rnorm(n_part, 0, 0.8),
                        p_int = rnorm(n_part, 0, 0.3))
-items <- tibble(item = str_c("i", str_pad(1:n_item, 2, pad = "0")),
+items <- tibble(item = id_codes("i", 1:n_item),
                 i0 = rnorm(n_item, 0, 0.4))
 
 acceptability <- crossing(participants, items) |>
@@ -27,7 +24,7 @@ acceptability <- crossing(participants, items) |>
   select(participant, list, item, length, structure, rating)
 
 acceptability <- acceptability |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          length = factor(length, levels = c("short", "long")),
          structure = factor(structure, levels = c("non-island", "island")))
 

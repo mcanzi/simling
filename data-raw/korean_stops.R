@@ -1,8 +1,5 @@
 # Silva (2006), Phonology 23(2), 287-308.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(4002)
 vot_mean <- tribble(
@@ -24,7 +21,7 @@ f0_shift <- tribble(
   "younger", "aspirated", 2
 )
 
-speakers <- tibble(speaker = str_c("S", str_pad(1:40, 2, pad = "0")),
+speakers <- tibble(speaker = id_codes("S", 1:40),
                    generation = rep(c("older", "younger"), each = 20),
                    gender = rep(rep(c("female", "male"), each = 10), 2),
                    base = if_else(gender == "female", 200, 115) * exp(rnorm(40, 0, 0.1)),
@@ -42,7 +39,7 @@ korean_stops <- crossing(speakers, stop = c("lenis", "tense", "aspirated"),
   select(speaker, generation, gender, stop, place, rep, vot, f0)
 
 korean_stops <- korean_stops |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          stop = factor(stop, levels = c("lenis", "tense", "aspirated")),
          place = factor(place, levels = c("labial", "coronal", "velar")))
 

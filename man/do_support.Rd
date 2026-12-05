@@ -35,7 +35,7 @@ the three rising contexts and 2.82 in affirmative declaratives. The
 intercepts at 1350 are -8.33 (negative declaratives), -5.57 (negative
 questions), -6.58 (affirmative questions) and -8.32 (affirmative
 declaratives). These are Kroch's (1989, Tables 4 and 9) estimates from
-Ellegård's counts for 1400 to 1575; the affirmative questions are his
+Ellegård's (1953) counts for 1400 to 1575; the affirmative questions are his
 transitive adverbial and yes/no questions. After 1575 the contexts
 diverge and \emph{do} in affirmative declaratives declines, so the
 simulation stops at 1575. Texts and counts are simulated.

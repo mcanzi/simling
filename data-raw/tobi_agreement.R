@@ -1,18 +1,15 @@
 # GToBI: Grice, Baumann & Benzmüller (2005), in Jun (ed.), Prosodic Typology, 55-83.
 # Agreement: Grice, Reyelt, Benzmüller, Mayer & Batliner (1996), Proceedings of ICSLP 1996, 1716-1719;
 # Pitrelli, Beckman & Hirschberg (1994), Proceedings of ICSLP 1994.
-library(dplyr)
-library(tidyr)
+source("data-raw/helpers.R")
 library(purrr)
-library(stringr)
-library(tibble)
 
 set.seed(5002)
 accents <- c("none", "H*", "L+H*", "L*", "L*+H", "H+!H*", "H+L*")
 accent_prob <- c(0.55, 0.16, 0.10, 0.08, 0.05, 0.04, 0.02)
 boundaries <- c("none", "intermediate", "intonation phrase")
 
-utterances <- tibble(utterance = str_c("U", str_pad(1:40, 2, pad = "0")),
+utterances <- tibble(utterance = id_codes("U", 1:40),
                      style = rep(c("read", "spontaneous"), each = 20),
                      n_words = sample(8:14, 40, replace = TRUE))
 
@@ -49,7 +46,7 @@ tobi_agreement <- words |>
   select(utterance, style, word, position, accent_1, accent_2, boundary_1, boundary_2)
 
 tobi_agreement <- tobi_agreement |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          style = factor(style, levels = c("read", "spontaneous")),
          accent_1 = factor(accent_1, levels = accents),
          accent_2 = factor(accent_2, levels = accents),

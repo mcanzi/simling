@@ -1,12 +1,9 @@
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(42)
-participants <- tibble(participant = str_c("P", str_pad(1:10, 2, pad = "0")),
+participants <- tibble(participant = id_codes("P", 1:10),
                        p0 = rnorm(10, 0, 0.12))
-words <- tibble(word = str_c("w", str_pad(1:20, 2, pad = "0")),
+words <- tibble(word = id_codes("w", 1:20),
                 frequency = rep(c("high", "low"), each = 10),
                 w0 = rnorm(20, 0, 0.06))
 
@@ -16,7 +13,7 @@ rt_frequency <- crossing(participants, words) |>
   select(participant, word, frequency, rt, correct)
 
 rt_frequency <- rt_frequency |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          frequency = factor(frequency, levels = c("high", "low")))
 
 usethis::use_data(rt_frequency, overwrite = TRUE)

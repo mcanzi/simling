@@ -2,11 +2,8 @@
 # Egbert, Biber & Davies (2015), Journal of the Association for Information Science and Technology 66(9), 1817-1831;
 # Ehret & Taboada (2021), Frontiers in Artificial Intelligence 4, 643770;
 # base rates, spreads and register means chosen to match their data: https://doi.org/10.5281/zenodo.4885180
-library(dplyr)
-library(tidyr)
+source("data-raw/helpers.R")
 library(purrr)
-library(stringr)
-library(tibble)
 
 set.seed(6012)
 registers <- tribble(
@@ -41,7 +38,7 @@ features <- tribble(
 
 texts <- registers |>
   uncount(n) |>
-  mutate(text = str_c("T", str_pad(row_number(), 3, pad = "0")),
+  mutate(text = id_codes("T", row_number(), 3),
          words = pmin(pmax(round(exp(rnorm(n(), log(900), 0.5))), 400), 4000),
          involved = involved + rnorm(n(), 0, 0.6),
          narrative = narrative + rnorm(n(), 0, 0.9),
@@ -71,7 +68,7 @@ web_registers <- web_registers |>
          word_length)
 
 web_registers <- web_registers |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          register = factor(register, levels = registers$register),
          words = as.integer(words))
 

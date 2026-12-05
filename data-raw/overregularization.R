@@ -1,12 +1,9 @@
 # Marcus et al. (1992), Monographs of the Society for Research in Child Development 57(4);
 # Maratsos (2000), Journal of Child Language 27(1), 183-212.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(3008)
-children <- tibble(child = str_c("C", str_pad(1:24, 2, pad = "0")),
+children <- tibble(child = id_codes("C", 1:24),
                    c0 = rnorm(24, 0, 0.9))
 
 overregularization <- crossing(children, age = seq(30, 60, by = 6)) |>
@@ -16,7 +13,7 @@ overregularization <- crossing(children, age = seq(30, 60, by = 6)) |>
   select(child, age, attempts, errors)
 
 overregularization <- overregularization |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          across(c(age, attempts, errors), as.integer))
 
 usethis::use_data(overregularization, overwrite = TRUE)

@@ -1,8 +1,5 @@
 # Schriefers, Friederici & Kühn (1995), Journal of Memory and Language 34(4), 499-520.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(4003)
 regions <- tibble(position = 1:12,
@@ -11,11 +8,11 @@ regions <- tibble(position = 1:12,
                              "spillover_1", "spillover_2", "spillover_3", "final"),
                   orc_cost = c(0, 0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.05, 0.02, 0, 0, 0))
 
-participants <- tibble(participant = str_c("P", str_pad(1:48, 2, pad = "0")),
+participants <- tibble(participant = id_codes("P", 1:48),
                        list = rep(1:2, 24),
                        p0 = rnorm(48, 0, 0.2),
                        p_orc = rnorm(48, 0, 0.03))
-items <- tibble(item = str_c("i", str_pad(1:24, 2, pad = "0")),
+items <- tibble(item = id_codes("i", 1:24),
                 i0 = rnorm(24, 0, 0.04))
 
 german_relatives <- crossing(participants, items, regions) |>
@@ -30,7 +27,7 @@ german_relatives <- crossing(participants, items, regions) |>
   select(participant, list, item, condition, position, region, length, rt)
 
 german_relatives <- german_relatives |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          region = factor(region, levels = regions$region),
          across(c(length), as.integer),
          condition = factor(condition, levels = c("subject", "object")))

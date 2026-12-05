@@ -1,3 +1,27 @@
+# simling (development version)
+
+* New hex logo in the style of the other packages: the orange halves with
+  plain slices, in front of citrus leaves.
+* `?vowel_duration` cites the vowel duration simulation in Winter (2019,
+  section 15.2) that the data set is based on.
+* New data set `fuzzy_contrasts`: articulatory trajectories (linear
+  discriminant values from ultrasound images) of GOOSE and FOOT before /l/
+  in four morphological contexts in Southern British English, after
+  Strycharczuk and Scobbie (2017). Durations and the numbers of speakers
+  with each contrast follow the paper.
+* `?disfluencies`, `?rhythm_metrics` and `?word_order` now cite Di Napoli
+  (2020), Rathcke and Smith (2015) and Dryer (2013) in the text.
+* README: simling has 57 data sets from 20 branches of linguistics.
+* `?speech_to_song` cites Rathcke, Falk and Dalla Bella (2024) in the text,
+  for the rating scale and the report of the repetition at which the
+  illusion starts. `?do_support` gives the year of Ellegård (1953).
+* The scripts in `data-raw/` share the factor, ID and UTF-8 helpers in
+  `data-raw/helpers.R` instead of repeating them. They reproduce the data
+  exactly.
+* The pkgdown site takes its theme from the stylesheet of mcanzi.de,
+  `https://mcanzi.de/css/pkgdown.css`, instead of keeping its own, and the
+  README figure uses the same colours.
+
 # simling 0.1.2
 
 * The scripts in `data-raw/` use the tidyverse throughout: purrr instead of
@@ -15,7 +39,7 @@
 * `?lexical_decision_l2` gives the range of `length` in the data (3 to 12).
 * `?reading_skipping` says that first fixations are log-normal around the
   values from Rayner et al. (2011).
-* Help pages cite in the text most of the works they list, and reference
+* Help pages cite in the text all of the works they list, and reference
   lists are in alphabetical order. The two Ehret and Taboada (2021) works
   are now 2021a and 2021b. The scripts in `data-raw/` cite the same works
   as their help pages.

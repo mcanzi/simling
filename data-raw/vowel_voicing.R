@@ -1,4 +1,4 @@
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(7)
 vowel_voicing <- tibble(

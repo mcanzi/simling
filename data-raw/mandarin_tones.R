@@ -1,9 +1,6 @@
 # Tone letters: Chao (1930), Le Maître Phonétique 45, 24-27.
-library(dplyr)
-library(tidyr)
+source("data-raw/helpers.R")
 library(purrr)
-library(stringr)
-library(tibble)
 
 set.seed(4001)
 targets <- list(T1 = c(5, 5, 5, 4.9, 4.8),
@@ -15,7 +12,7 @@ contour <- function(tone, time) {
     pluck("y")
 }
 
-speakers <- tibble(speaker = str_c("S", str_pad(1:12, 2, pad = "0")),
+speakers <- tibble(speaker = id_codes("S", 1:12),
                    gender = rep(c("female", "male"), each = 6),
                    base = if_else(gender == "female", 160, 90) * exp(rnorm(12, 0, 0.08)),
                    span = rnorm(12, 2.5, 0.3))
@@ -39,6 +36,6 @@ mandarin_tones <- crossing(tokens, time = seq(0, 100, by = 10)) |>
   select(speaker, gender, tone, syllable, token_id, duration, time, f0)
 
 mandarin_tones <- mandarin_tones |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))))
+  mutate(across(where(is.character), radix_factor))
 
 usethis::use_data(mandarin_tones, overwrite = TRUE)

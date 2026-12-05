@@ -1,5 +1,4 @@
-library(dplyr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(10)
 l2_frequency <- tibble(group = rep(c("L1", "L2"), each = 200),
@@ -9,7 +8,7 @@ l2_frequency <- tibble(group = rep(c("L1", "L2"), each = 200),
                           rnorm(n(), 0, 0.06))))
 
 l2_frequency <- l2_frequency |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          group = factor(group, levels = c("L1", "L2")))
 
 usethis::use_data(l2_frequency, overwrite = TRUE)

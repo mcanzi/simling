@@ -1,7 +1,5 @@
 # Ćwiek et al. (2022), Philosophical Transactions of the Royal Society B 377(1841), 20200390.
-library(dplyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(5006)
 langs <- c("English", "German", "Italian", "Spanish", "French", "Portuguese", "Polish",
@@ -27,13 +25,13 @@ bouba_kiki_meta <- conducted |>
   filter(published) |>
   slice_head(n = 40) |>
   arrange(year) |>
-  mutate(study = str_c("S", str_pad(row_number(), 2, pad = "0")),
+  mutate(study = id_codes("S", row_number()),
          log_odds = round(log_odds, 3),
          se = round(sqrt(var), 3)) |>
   select(study, year, language, script, n, congruent, log_odds, se)
 
 bouba_kiki_meta <- bouba_kiki_meta |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          script = factor(script, levels = c("other", "Roman")),
          across(c(year, n, congruent), as.integer))
 

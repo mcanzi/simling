@@ -1,10 +1,7 @@
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(3006)
-texts <- tibble(text = str_c("T", str_pad(1:240, 3, pad = "0")),
+texts <- tibble(text = id_codes("T", 1:240, 3),
                 mode = rep(c("spoken", "written"), each = 120),
                 t_which = rnorm(240, 0, 0.5),
                 t_zero = rnorm(240, 0, 0.5))
@@ -26,7 +23,7 @@ relativizers <- crossing(texts, token = 1:10) |>
   select(text, mode, token, role, antecedent_length, relativizer)
 
 relativizers <- relativizers |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          mode = factor(mode, levels = c("spoken", "written")),
          role = factor(role, levels = c("subject", "object")),
          relativizer = factor(relativizer, levels = c("that", "which", "zero")),

@@ -1,13 +1,10 @@
 # Filled pauses are rare in Italian task-oriented dialogue: Di Napoli (2020), Laughter and Other
 #   Non-Verbal Vocalisations Workshop.
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(tibble)
+source("data-raw/helpers.R")
 
 set.seed(5009)
-speakers <- tibble(speaker = str_c("S", str_pad(1:40, 2, pad = "0")),
-                   dialogue = rep(str_c("D", str_pad(1:20, 2, pad = "0")), each = 2),
+speakers <- tibble(speaker = id_codes("S", 1:40),
+                   dialogue = rep(id_codes("D", 1:20), each = 2),
                    role = rep(c("giver", "follower"), 20),
                    s0 = rnorm(40, 0, 0.5))
 
@@ -20,7 +17,7 @@ disfluencies <- speakers |>
   select(dialogue, speaker, role, turn, syllables, filled_pauses)
 
 disfluencies <- disfluencies |>
-  mutate(across(where(is.character), \(x) factor(x, levels = sort(unique(x), method = "radix"))),
+  mutate(across(where(is.character), radix_factor),
          role = factor(role, levels = c("follower", "giver")),
          across(c(syllables, filled_pauses), as.integer))
 
