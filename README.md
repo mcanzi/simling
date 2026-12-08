@@ -1,6 +1,9 @@
 # simling <img src="man/figures/logo.png" align="right" height="139" alt="simling logo, an orange cut in half" />
 
+<!-- badges: start -->
+[![CRAN status](https://www.r-pkg.org/badges/version/simling)](https://CRAN.R-project.org/package=simling)
 [![R-CMD-check](https://github.com/mcanzi/simling/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/mcanzi/simling/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
 
 Simulated linguistic data for teaching and learning statistics in R.
 
