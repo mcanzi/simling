@@ -1,7 +1,5 @@
 # simling
 
-[![R-CMD-check](https://github.com/mcanzi/simling/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/mcanzi/simling/actions/workflows/R-CMD-check.yaml)
-
 Simulated linguistic data for teaching and learning statistics in R.
 
 simling has 57 data sets covering 20 branches of linguistics, from

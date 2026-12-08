@@ -89,6 +89,8 @@
 
 ## simling 0.1.0
 
+CRAN release: 2026-12-07
+
 - First version, with 55 simulated data sets: 53 from 20 branches of
   linguistics, a meta-analysis and a messy export for data cleaning.
 - [`simling_datasets()`](https://mcanzi.de/simling/reference/simling_datasets.md)
