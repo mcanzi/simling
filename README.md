@@ -21,12 +21,6 @@ Install simling from CRAN:
 install.packages("simling")
 ```
 
-or the development version from R-universe:
-
-```r
-install.packages("simling", repos = c("https://mcanzi.r-universe.dev", "https://cloud.r-project.org"))
-```
-
 ## Usage
 
 ### Loading and plotting a data set
