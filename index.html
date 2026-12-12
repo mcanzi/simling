@@ -70,9 +70,6 @@
 <p>Install simling from CRAN:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"simling"</span><span class="op">)</span></span></code></pre></div>
-<p>or the development version from R-universe:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"simling"</span>, repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://mcanzi.r-universe.dev"</span>, <span class="st">"https://cloud.r-project.org"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>
@@ -81,7 +78,7 @@
 <h3 id="loading-and-plotting-a-data-set">Loading and plotting a data set<a class="anchor" aria-label="anchor" href="#loading-and-plotting-a-data-set"></a>
 </h3>
 <p>Each data set loads with the package. Here is the pupil data, with single trials and the mean in each condition:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/mcanzi/simling" class="external-link">simling</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
@@ -102,7 +99,7 @@
 <h3 id="checking-an-analysis-against-the-true-model">Checking an analysis against the true model<a class="anchor" aria-label="anchor" href="#checking-an-analysis-against-the-true-model"></a>
 </h3>
 <p>The help page of <code>vowel_duration</code> gives the model the data come from: vowels are 150 ms long before voiceless consonants and 20 ms longer before voiced ones, with by-speaker and by-word variation. A mixed model fitted to the data recovers these values:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/lme4/lme4/" class="external-link">lme4</a></span><span class="op">)</span></span>
 <span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/lme4/man/lmer.html" class="external-link">lmer</a></span><span class="op">(</span><span class="va">duration</span> <span class="op">~</span> <span class="va">voicing</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="va">voicing</span> <span class="op">|</span> <span class="va">speaker</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">|</span> <span class="va">word</span><span class="op">)</span>,</span>
 <span>          data <span class="op">=</span> <span class="va">vowel_duration</span><span class="op">)</span></span>
@@ -152,7 +149,7 @@
 <h3 id="finding-a-data-set">Finding a data set<a class="anchor" aria-label="anchor" href="#finding-a-data-set"></a>
 </h3>
 <p>To find a data set for a lesson, <code><a href="reference/simling_datasets.html">simling_datasets()</a></code> lists all of them with their branch, language, size, response and topic:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/simling_datasets.html">simling_datasets</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">branch</span> <span class="op">==</span> <span class="st">"Psycholinguistics"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/simling_datasets.html">simling_datasets</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"counts"</span>, <span class="va">response</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
