@@ -1,7 +1,7 @@
 # simling 0.2.0
 
-* simling 0.1.0 is on CRAN (7 December 2026). The README installs it from
-  CRAN, and the development version from R-universe.
+* simling 0.1.0 is on CRAN (7 December 2026), and the README installs it
+  from there.
 * The description spells out electroencephalography (EEG), as CRAN asked.
 * `citation("simling")` gives the CRAN DOI, 10.32614/CRAN.package.simling.
 * New hex logo: a pangolin in a forest under a full moon.
