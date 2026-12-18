@@ -4,7 +4,7 @@
   from there.
 * The description spells out electroencephalography (EEG), as CRAN asked.
 * `citation("simling")` gives the CRAN DOI, 10.32614/CRAN.package.simling.
-* New hex logo: a pangolin in a forest under a full moon.
+* New hex logo: a photo of painted paper lanterns under the evening sky.
 * `?vowel_duration` cites the vowel duration simulation in Winter (2019,
   section 15.2) that the data set is based on.
 * New data set `fuzzy_contrasts`: articulatory trajectories (linear

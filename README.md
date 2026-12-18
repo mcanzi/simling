@@ -1,4 +1,4 @@
-# simling <img src="man/figures/logo.png" align="right" height="139" alt="simling logo, a pangolin in a forest under a full moon" />
+# simling <img src="man/figures/logo.png" align="right" height="139" alt="simling logo, a photo of painted paper lanterns under the evening sky" />
 
 <!-- badges: start -->
 [![CRAN status](https://www.r-pkg.org/badges/version/simling)](https://CRAN.R-project.org/package=simling)
