@@ -1,0 +1,63 @@
+# the values of the data sets have not changed
+
+    Code
+      writeLines(paste(datasets, sums))
+    Output
+      accent 42d9cbc49c7a07f806a3670323c1bda0
+      acceptability 18ca93cad367ecc5eed756fd3fc2d024
+      address_forms 1e8883f856856de14fdbf6e57d325f91
+      agreement_attraction 2f6ba4dd18dfad699b341dc6b5b07fed
+      aphasia_naming a32ca468410c33ea270ea957a1772877
+      bouba_kiki_meta 3bcc2235e2de70752bbec36b3c16348b
+      cantonese_tone_merger 81b42d0f5419e87cd44be8f8acab127e
+      code_switching 49f717dd41a0d77e43b61b105ae340e1
+      dgs_iconicity 76b2a233f4982d94402a5127c79d65cc
+      dialect_survey 9f8f69127b2d1991e8b803184a119086
+      disfluencies 81f8e5d0fd0ec4fff6cfcd75f200061d
+      do_support 9440f40ae0f06629bff64635b6b558ac
+      first_words 9cf82afb2c596509628412d3677f65bd
+      forensic_comparison 8647d1a314cda21c9c3e9edc9fc898e6
+      formants c6207a275d80a60b913bd6d65b570e6b
+      freq_length 1082291f632f9b56b8e31ea8b38da7c0
+      fuzzy_contrasts 2b3f1085d14bb3a218fe1e1502bb6415
+      german_plurals 792405a5136b9ee501c4404d43b826da
+      german_relatives 39592fc5021ddf34235a514466426ca6
+      hungarian_harmony 0faf7f7dd8cc54a7457806ef2acb1890
+      iterated_learning 5fb605f98dd636316ef031a7295b5725
+      korean_stops f2a485f595f504cbb7d5278809090b4c
+      l2_frequency d4d7e6e0fe5d40c404f054b6151d0316
+      language_attitudes 87713d3ef799fe2f208451a0fad33d0b
+      lexical_accuracy c2c51c3af7f59ad0794d721adf1fbb87
+      lexical_decision 2cf15f5ef6d643470486323ab4032711
+      lexical_decision_l2 b45f680e93df248a15f1a5050748dc54
+      mandarin_tones e0e2c051a00aec202c26ffb8c755db8b
+      megastudy 77e08a071bf24572ba3cd01e23e1511d
+      messy_export 398e7a342d9b9db7d9133502d2436321
+      n400 f9a47fa57468cba207b96c64653f98a1
+      naming_pilot 78b203e1df95e90b3d7fde1394198d21
+      overregularization ef5ab5280bdcb96c9facdf199f2bf400
+      passives 081935c09510d06c14d10d21fc872e90
+      perception_training 00baa030bb557b9c5d6f04e3a3e85edb
+      price_f2 23120e82347082723a1922e9d4db0317
+      pupil_noise afedff86d8ad2d84df5bd9afc4647044
+      reading_skipping f544ebd148da9f2449362c71d38bf903
+      relativizers e42f6f4fa205fdd8273f9abd5a66b0cd
+      rhythm_metrics 26541f1614d06b9a0934b64aaa41a98c
+      rt_frequency c37f7a425030a0b14c1f2ae453f5d13c
+      scalar_implicature dead7c79ace5c338927db7d9bbf5a2f2
+      speech_styles 82e6d889f58947b48e8e7267feca18a6
+      speech_to_song d4ed1fa8c398cb91b206f62d5e35b6c0
+      style_voicing b12bbcf5beef371a51399f981ee9cfb9
+      td_deletion 2f3157378c55cbcc9ecc5210ccb163e9
+      tobi_agreement c3433d917361264dbec47b214ef13fb9
+      turn_taking 516b0f1150c3efd04a2bf6aaad864cf5
+      visual_world 6248bb62ebb29645b09629d54589e994
+      vocabulary_growth 32e56a279db45e778535922918df5868
+      vot_identification ba83af0e0532ad9165ad4e0f2cfcc33f
+      vowel_discrimination fd6f47a18e5259eaa5d1c630cd1915f2
+      vowel_duration 3c0e9a2c991ee565e6488cfd4900dc59
+      vowel_voicing 0437a51f0104eb4be62a4d197086a54f
+      web_registers c9140a4364a6593b1c20bd89f6ec018a
+      word_order 780c8fee1e0dc58e37f20e8285897af8
+      zipf_rt ddd595806564fd3c4b3d90eedad1b4d2
+
